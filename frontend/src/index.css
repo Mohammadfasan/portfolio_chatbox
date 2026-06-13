@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@layer base {
+  * {
+    @apply m-0 p-0 box-border;
+  }
+  
+  body {
+    @apply font-sans antialiased overflow-hidden;
+  }
+  
+  ::-webkit-scrollbar {
+    @apply w-1.5;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-white/10 rounded-full;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-white/20;
+  }
+}
+
+@layer components {
+  .gradient-primary {
+    @apply bg-gradient-to-r from-[#4f46e5] to-[#6366f1];
+  }
+  
+  .glass-card {
+    @apply bg-white/5 border border-white/10 backdrop-blur-sm;
+  }
+  
+  .status-dot {
+    @apply w-1.5 h-1.5 rounded-full;
+  }
+  
+  .status-dot.green {
+    @apply bg-green-500 shadow-[0_0_6px_#10b981];
+  }
+  
+  .status-dot.yellow {
+    @apply bg-amber-500 shadow-[0_0_6px_#f59e0b];
+  }
+  
+  .status-dot.red {
+    @apply bg-red-500 shadow-[0_0_6px_#ef4444];
+  }
+  
+  .message-bubble pre {
+    @apply overflow-x-auto p-3 rounded-lg bg-black/30 my-2;
+  }
+  
+  .message-bubble code {
+    @apply bg-black/30 px-1.5 py-0.5 rounded text-sm;
+  }
+  
+  .message-bubble ul, .message-bubble ol {
+    @apply ml-5 my-2;
+  }
+  
+  .message-bubble li {
+    @apply mb-1;
+  }
+  
+  .message-bubble p {
+    @apply mb-2;
+  }
+  
+  .message-bubble p:last-child {
+    @apply mb-0;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 80%, 100% { transform: scale(0); }
+  40% { transform: scale(1); }
+}
+
+.animate-bounce-delay {
+  animation: bounce 1.4s infinite ease-in-out both;
+}
+
+.animate-pop-in {
+  animation: popIn 0.2s ease-out;
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
